@@ -1,0 +1,97 @@
+@use 'variables' as *;
+
+.header {
+  background-color: $white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    max-width: $container-max-width;
+    margin: 0 auto;
+  }
+
+  &__logo-img {
+    height: 20px;
+    width: auto;
+  }
+
+  &__menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    flex-direction: column;
+    gap: 6px;
+
+    span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: $primary-color;
+      transition: $transition;
+    }
+  }
+
+  &__nav {
+    &-list {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      li a {
+        text-decoration: none;
+        color: $text-color;
+        font-weight: 500;
+        transition: $transition;
+
+        &:hover,
+        &.active {
+          color: $primary-color;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .header {
+    &__menu-btn {
+      display: flex;
+    }
+
+    &__nav {
+      position: fixed;
+      top: 70px;
+      left: -100%;
+      width: 100%;
+      height: calc(100vh - 70px);
+      background-color: $white;
+      transition: $transition;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+      &--open {
+        left: 0;
+      }
+
+      &-list {
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        gap: 1.5rem;
+
+        li a {
+          font-size: 1.2rem;
+        }
+      }
+    }
+  }
+}

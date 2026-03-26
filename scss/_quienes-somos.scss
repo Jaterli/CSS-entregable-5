@@ -1,0 +1,119 @@
+@use 'variables' as *;
+
+.about-story {
+  padding: 4rem 0;
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+
+    @media (max-width: $breakpoint-mobile) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  &__content {
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: $dark-color;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      color: $text-light;
+    }
+  }
+
+  &__image img {
+    width: 100%;
+    border-radius: $border-radius;
+  }
+}
+
+.mission-vision {
+  background-color: $light-color;
+  padding: 4rem 0;
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+
+    @media (max-width: $breakpoint-mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mission-card,
+  .vision-card {
+    background: $white;
+    padding: 2rem;
+    border-radius: $border-radius;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: $primary-color;
+    }
+
+    p {
+      color: $text-light;
+      line-height: 1.6;
+    }
+  }
+}
+
+.team {
+  padding: 4rem 0;
+
+  h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  &-card {
+    text-align: center;
+    padding: 1.5rem;
+    background: $white;
+    border-radius: $border-radius;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    &__img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    &__role {
+      color: $primary-color;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: $text-light;
+      line-height: 1.5;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+@use 'variables' as *;
+@use 'header';
+@use 'footer';
+@use 'home';
+@use 'quienes-somos';
+@use 'cursos';
+@use 'blog';
+@use 'forms';
+@use 'contacto';
+@use 'responsive';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-primary;
+  color: $text-color;
+  background-color: $white;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.legal-page {
+  padding: 4rem 0;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: $dark-color;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin: 1.5rem 0 1rem;
+    color: $dark-color;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: $text-light;
+  }
+
+  em {
+    display: block;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: $gray;
+  }
+}

@@ -1,0 +1,65 @@
+@use 'variables' as *;
+
+.responsive-img {
+  max-width: 100%;
+  height: auto;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: $transition;
+  cursor: pointer;
+  border: none;
+
+  &-primary {
+    background-color: $primary-color;
+    color: $white;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+      transform: translateY(-2px);
+    }
+  }
+
+  &-secondary {
+    background-color: $secondary-color;
+    color: $white;
+
+    &:hover {
+      background-color: darken($secondary-color, 10%);
+    }
+  }
+
+  &-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    background-color: $primary-color;
+    color: $white;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+  }
+}
+
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+// Scroll behavior
+html {
+  scroll-behavior: smooth;
+}
+
+// Accessibility
+:focus {
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+}
