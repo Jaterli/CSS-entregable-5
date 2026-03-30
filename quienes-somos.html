@@ -11,7 +11,17 @@
     <header class="header">
         <div class="container header__container">
             <a href="index.html" class="header__logo">
-                <img src="assets/Conquer-Blocks-logo.avif" alt="Conquer Blocks" class="header__logo-img">
+                <img 
+                    srcset="assets/Conquer-Blocks-logo-175w.png 175w,
+                            assets/Conquer-Blocks-logo-220w.png 220w,
+                            assets/Conquer-Blocks-logo-300w.png 300w"
+                    sizes="(min-width: 1024px) 300px,
+                        (min-width: 761px) 220px,
+                        175px"
+                    src="assets/Conquer-Blocks-logo-175w.png" 
+                    alt="Conquer Blocks"
+                    class="header__logo-img"
+                />
             </a>
             <button class="header__menu-btn" aria-label="Menú">
                 <span></span>
@@ -36,6 +46,7 @@
         <section class="page-header">
             <div class="container">
                 <h1>Quiénes Somos</h1>
+                <p>Conquer Blocks es la mayor academia de programación en habla hispana, y la que cuenta con mayores garantías de empleo. Aquí podrás aprender sobre Desarrollo Full-Stack, Desarrollo Blockchain, Inteligencia Artificial y Ciberseguridad.</p>
             </div>
         </section>
 
@@ -47,7 +58,7 @@
                     <p>Nuestro nombre refleja nuestra filosofía: "Conquer" porque queremos que conquistes tus metas profesionales, y "Blocks" porque creemos en construir conocimiento paso a paso, bloque a bloque, como si estuviéramos programando el futuro.</p>
                 </div>
                 <div class="about-story__image">
-                    <img src="assets/hero-bg.webp" alt="Equipo de Conquer Blocks trabajando" class="responsive-img">
+                    <img src="assets/quienes-somos.webp" alt="Equipo de Conquer Blocks trabajando" class="responsive-img">
                 </div>
             </div>
         </section>

@@ -11,7 +11,17 @@
     <header class="header">
         <div class="container header__container">
             <a href="index.html" class="header__logo">
-                <img src="assets/Conquer-Blocks-logo.avif" alt="Conquer Blocks" class="header__logo-img">
+                <img 
+                    srcset="assets/Conquer-Blocks-logo-175w.png 175w,
+                            assets/Conquer-Blocks-logo-220w.png 220w,
+                            assets/Conquer-Blocks-logo-300w.png 300w"
+                    sizes="(min-width: 1024px) 300px,
+                        (min-width: 761px) 220px,
+                        175px"
+                    src="assets/Conquer-Blocks-logo-175w.png" 
+                    alt="Conquer Blocks"
+                    class="header__logo-img"
+                />
             </a>
             <button class="header__menu-btn" aria-label="Menú">
                 <span></span>

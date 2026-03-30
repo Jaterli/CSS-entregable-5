@@ -1,27 +1,30 @@
 @use 'variables' as *;
 
+// ==========================================
+// ESTILOS BASE: MÓVIL
+// ==========================================
 .form-section {
-  padding: 4rem 0;
+  padding: 2rem 1rem;
 }
 
 .register-form,
 .login-form {
-  max-width: 600px;
+  max-width: 100%;
   margin: 0 auto;
   background: $white;
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: $border-radius;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 
   label {
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 500;
-    color: $dark-color;
+    font-size: 0.875rem;
   }
 
   input,
@@ -29,6 +32,7 @@
   select {
     width: 100%;
     padding: 0.75rem;
+    font-size: 1rem; // Evita zoom en iOS
     border: 1px solid $gray;
     border-radius: 4px;
     font-family: $font-primary;
@@ -43,13 +47,14 @@
 
   textarea {
     resize: vertical;
+    min-height: 100px;
   }
 
   small {
     display: block;
     margin-top: 0.25rem;
+    font-size: 0.75rem;
     color: $text-light;
-    font-size: 0.8rem;
   }
 }
 
@@ -58,13 +63,39 @@
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid $gray;
+  font-size: 0.875rem;
+}
 
-  a {
-    color: $primary-color;
-    text-decoration: none;
+// ==========================================
+// TABLET (768px en adelante)
+// ==========================================
+@media (min-width: $breakpoint-tablet) {
+  .form-section {
+    padding: 3rem 2rem;
+  }
 
-    &:hover {
-      text-decoration: underline;
-    }
+  .register-form,
+  .login-form {
+    max-width: 500px;
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+}
+
+// ==========================================
+// DESKTOP (1024px en adelante)
+// ==========================================
+@media (min-width: $breakpoint-desktop) {
+  .form-section {
+    padding: 4rem;
+  }
+
+  .register-form,
+  .login-form {
+    max-width: 600px;
+    padding: 2.5rem;
   }
 }

@@ -1,69 +1,74 @@
 @use 'variables' as *;
 
+// ==========================================
+// ESTILOS BASE: MÓVIL
+// ==========================================
 .hero {
-  background: linear-gradient(135deg, $primary-color, $secondary-color);
+  //background: linear-gradient(135deg, $primary-color, $secondary-color);
   color: $white;
-  padding: 4rem 0;
+  padding: 3rem 1rem;
   text-align: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1)), url('../assets/home-header-bg.jpg');
+  background-size: cover;
+  background-position: center;
 
   &__content {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 1rem;
+    max-width: 100%;
   }
 
   h1 {
-    font-size: 3rem;
+    font-size: 2.5rem;
+    line-height: 3rem;
     margin-bottom: 1rem;
+    text-shadow: 1px 1px 15px rgba(0, 0, 0, 0.8);
   }
 
   p {
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 1px 1px 15px rgba(0, 0, 0, 0.8);
+    font-weight: 600;  
+    text-wrap: balance;    
   }
 }
 
 .about-summary {
-  padding: 4rem 0;
-  background-color: $light-color;
+  padding: 3rem 1rem;
+  background-color: #f5f6fa;
 
   &__content {
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: 100%;
     text-align: center;
-    padding: 0 1rem;
 
     h2 {
-      font-size: 2rem;
+      font-size: 1.5rem;
       margin-bottom: 1rem;
-      color: $dark-color;
     }
 
     p {
-      font-size: 1.1rem;
-      margin-bottom: 2rem;
-      color: $text-light;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
     }
   }
 }
 
 .latest-courses,
 .latest-news {
-  padding: 4rem 0;
+  padding: 3rem 1rem;
 
   h2 {
     text-align: center;
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    color: $dark-color;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
   }
 }
 
 .courses-grid,
 .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr; // Una columna en móvil
+  gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
@@ -72,12 +77,12 @@
   background: $white;
   border-radius: $border-radius;
   overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   transition: $transition;
 
   &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
   }
 
   &__img {
@@ -87,38 +92,156 @@
   }
 
   &__content {
-    padding: 1.5rem;
+    padding: 1rem;
   }
 
   h2, h3 {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     margin-bottom: 0.5rem;
-    color: $dark-color;
   }
 
   p {
-    color: $text-light;
+    font-size: 0.875rem;
     margin-bottom: 1rem;
-    line-height: 1.5;
+    line-height: 1.4;
   }
 
   &__badge {
     display: inline-block;
     background-color: $accent-color;
     color: $white;
-    padding: 0.5rem 0.5rem;
+    padding: 0.5rem 1rem;
     border-radius: 4px;
+    margin-right: 0.5rem;
     font-size: 0.875rem;
-    margin-bottom: 1rem;
-  }
-
-  &__date {
-    font-size: 0.875rem;
-    color: $gray;
-    margin-bottom: 0.5rem;
   }
 }
 
-.text-center {
-  text-align: center;
+// ==========================================
+// TABLET (768px en adelante)
+// ==========================================
+@media (min-width: $breakpoint-tablet) {
+  .hero {
+    padding: 4rem 2rem;
+
+    h1 {
+      font-size: 3.5rem;
+    }
+
+    p {
+      font-size: 1.25rem;
+    }
+  }
+
+  .about-summary {
+    padding: 4rem 2rem;
+
+    &__content {
+      max-width: 700px;
+      margin: 0 auto;
+
+      h2 {
+        font-size: 1.75rem;
+      }
+
+      p {
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  .latest-courses,
+  .latest-news {
+    padding: 4rem 2rem;
+
+    h2 {
+      font-size: 1.75rem;
+    }
+  }
+
+  .courses-grid,
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr); // Dos columnas en tablet
+    gap: 2rem;
+  }
+
+  .course-card,
+  .blog-card {
+    &__content {
+      padding: 1.25rem;
+    }
+
+    h2, h3 {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// ==========================================
+// DESKTOP (1024px en adelante)
+// ==========================================
+@media (min-width: $breakpoint-desktop) {
+  .hero {
+    padding: 10rem 2rem;
+
+    h1 {
+      font-size: 4rem;
+    }
+
+    p {
+      font-size: 1.5rem;
+    }
+  }
+
+  .about-summary {
+    padding: 5rem 2rem;
+
+    &__content {
+      max-width: 800px;
+
+      h2 {
+        font-size: 2rem;
+      }
+    }
+  }
+
+  .latest-courses,
+  .latest-news {
+    padding: 5rem 2rem;
+
+    h2 {
+      font-size: 2rem;
+    }
+  }
+
+  .courses-grid,
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr); // 2 columnas en desktop
+    gap: 2rem;
+  }
+
+  .course-card,
+  .blog-card {
+    &__content {
+      padding: 1.5rem;
+    }
+  }
+}
+
+// ==========================================
+// PANTALLAS GRANDES (1200px en adelante)
+// ==========================================
+@media (min-width: $breakpoint-wide) {
+  .hero {
+    &__content {
+      .container {
+        max-width: 80%;
+      }
+    }
+  }
+  .container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    //padding: 0;
+  }
 }
